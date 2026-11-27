@@ -68,3 +68,27 @@ Le projet consiste à concevoir un site permettant aux particuliers de trouver u
 - Maintenir un code propre, commenté et correctement indenté.
 - Vérifier la conformité du code à l’aide des validateurs W3C.
 - Prévoir un titre et une description pour le référencement des pages.
+
+## 5. Livrables attendus
+
+### 5.1. Dossier de présentation au format PDF
+
+Le dossier final devra comprendre :
+
+- Une page de garde, un sommaire, un en-tête et un pied de page.
+- Le contexte du projet : présentation du commanditaire, besoins, contraintes et livrables.
+- Les captures d’écran des maquettes Figma et le lien vers les maquettes complètes.
+- La présentation de la base de données : MCD et MLD.
+- La liste des mesures de sécurité mises en place, avec leur mise en œuvre et leur intérêt.
+- La description de la veille de sécurité, des vulnérabilités éventuellement trouvées et des corrections apportées.
+- Le lien vers le dépôt GitHub.
+- Le lien vers le site accessible en ligne.
+
+### 5.2. Dépôt GitHub
+
+Le dépôt devra contenir :
+
+- Le code source du projet.
+- Le script SQL de création de la base de données.
+- Le script SQL d’alimentation de la base de données.
+- Un fichier `README.md` à la racine, précisant les prérequis et les instructions d’installation et de lancement.
