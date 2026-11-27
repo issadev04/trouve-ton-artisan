@@ -44,3 +44,27 @@ Le projet consiste à concevoir un site permettant aux particuliers de trouver u
 - Afficher un pied de page identique sur toutes les pages, avec les liens vers les pages légales et les coordonnées de l’antenne de Lyon.
 - Prévoir des pages légales temporaires avec un texte d’attente.
 - Afficher une page 404 lorsqu’une adresse demandée ne correspond pas à une page du site.
+
+## 4. Contraintes du projet
+
+### 4.1. Contraintes fonctionnelles et techniques
+
+- Faire valider les maquettes par le commanditaire avant de commencer le développement.
+- Concevoir les maquettes avec Figma pour les formats mobile, tablette et ordinateur.
+- Développer l’interface avec ReactJS, Bootstrap et Sass.
+- Développer une API avec Node.js, Express et Sequelize pour accéder à une base MySQL ou MariaDB.
+- Limiter l’accès à l’API à l’application. La base de données doit être interrogée uniquement par l’API.
+- Utiliser Git et GitHub pour le versionnement et héberger le site.
+
+### 4.2. Contraintes graphiques et ergonomiques
+
+- Respecter l’identité graphique fournie : police Graphik, logo, favicon et palette de couleurs.
+- Concevoir le site en priorité pour mobile et l’adapter aux différentes tailles d’écran.
+- Proposer une navigation simple et accessible, conformément à la norme WCAG 2.1.
+
+### 4.3. Contraintes de qualité et de sécurité
+
+- Appliquer les bonnes pratiques de sécurité à l’application et à l’API.
+- Maintenir un code propre, commenté et correctement indenté.
+- Vérifier la conformité du code à l’aide des validateurs W3C.
+- Prévoir un titre et une description pour le référencement des pages.
