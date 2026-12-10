@@ -62,6 +62,7 @@ main {
 h1,
 h2 {
   text-align: center;
+  text-wrap: balance;
   margin-bottom: 1.5rem;
 }
 
@@ -80,7 +81,7 @@ button:focus-visible,
 input:focus-visible,
 textarea:focus-visible,
 .form-control:focus-visible,
-.btn:focus-visible  {
+.btn:focus-visible {
   outline: 3px solid $bleu-fonce;
   outline-offset: 2px;
 }
