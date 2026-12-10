@@ -1,0 +1,372 @@
+// 1. Couleurs de la charte
+$fond-clair: #f1f8fc;
+$bleu: #0074c7;
+$bleu-fonce: #00497c;
+$texte: #384050;
+$rouge: #cd2c2e;
+
+// 2. Bootstrap, adapté à la charte
+@use "bootstrap/scss/bootstrap" with (
+  $primary: $bleu,
+  $danger: $rouge,
+  $body-bg: $fond-clair,
+  $body-color: $texte,
+  $headings-color: $bleu-fonce,
+  $headings-font-weight: 600,
+  $font-family-base: (
+    "Graphik",
+    Arial,
+    sans-serif,
+  ),
+  $link-color: $bleu,
+  $link-hover-color: $bleu-fonce,
+  $border-radius: 8px,
+  $card-bg: #fff,
+  $input-bg: #fff,
+  $input-border-radius: 0,
+  $input-border-color: $texte,
+  $enable-smooth-scroll: false
+);
+
+// 3. Police de la région
+@font-face {
+  font-family: "Graphik";
+  src: url("/fonts/Graphik-Regular-Trial.otf");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Graphik";
+  src: url("/fonts/Graphik-Semibold-Trial.otf");
+  font-weight: 600 700;
+  font-display: swap;
+}
+
+// 4. Éléments généraux
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh; // le pied de page reste en bas
+}
+
+main {
+  flex: 1;
+  padding-top: 1.5rem;
+  padding-bottom: 4rem;
+
+  &:focus {
+    outline: none;
+  }
+}
+
+h1,
+h2 {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+h1 {
+  font-size: 1.5rem;
+}
+
+h2 {
+  font-size: 1.25rem;
+  margin-top: 2.5rem;
+}
+
+// Contour bien visible pour la navigation au clavier
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+.form-control:focus-visible,
+.btn:focus-visible  {
+  outline: 3px solid $bleu-fonce;
+  outline-offset: 2px;
+}
+
+.lien-evitement {
+  position: absolute;
+  top: -100px;
+  left: 1rem;
+  z-index: 10;
+  padding: 0.5rem 1rem;
+  background: #fff;
+
+  &:focus {
+    top: 1rem;
+  }
+}
+
+// 5. En-tête (mobile d'abord)
+.entete {
+  display: grid;
+  grid-template-areas: "barre" "menu" "recherche";
+
+  &__barre {
+    grid-area: barre;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 2.25rem 1.5rem;
+    background: #fff;
+
+    .btn {
+      padding: 0.75rem 1rem;
+      font-weight: 600;
+    }
+  }
+
+  &__logo {
+    width: 130px;
+    height: auto;
+  }
+
+  &__menu {
+    grid-area: menu;
+    display: none;
+    background: #fff;
+
+    &--ouvert {
+      display: block;
+    }
+
+    ul {
+      display: flex;
+      flex-direction: column;
+      margin: 0;
+      padding: 0 1.5rem 1.5rem;
+      list-style: none;
+    }
+
+    a {
+      display: inline-block;
+      padding: 0.4rem 0;
+      color: $bleu-fonce;
+      font-weight: 600;
+      text-decoration: none;
+
+      &:hover,
+      &.active {
+        text-decoration: underline;
+        text-underline-offset: 0.4em;
+      }
+    }
+  }
+
+  &__recherche {
+    grid-area: recherche;
+    width: min(100% - 3rem, 220px);
+    margin: 1.25rem auto;
+
+    .form-control {
+      border-color: $bleu;
+      text-align: center;
+
+      &::placeholder {
+        color: $texte;
+        font-weight: 600;
+        opacity: 1;
+      }
+    }
+  }
+
+  // Tablette
+  @media (min-width: 768px) {
+    grid-template-areas: "barre" "recherche" "menu";
+
+    &__logo {
+      width: 180px;
+    }
+
+    &__menu ul {
+      flex-direction: row;
+      justify-content: space-evenly;
+      padding: 0.75rem 1.5rem;
+    }
+
+    &__recherche {
+      width: 470px;
+    }
+  }
+
+  // Ordinateur
+  @media (min-width: 992px) {
+    grid-template-columns: auto 1fr;
+    grid-template-areas: "barre menu" "recherche recherche";
+
+    &__barre {
+      padding: 3rem 5rem;
+    }
+
+    &__menu {
+      display: flex;
+      align-items: center;
+
+      ul {
+        justify-content: flex-end;
+        gap: 5rem;
+        width: 100%;
+        padding-right: 7rem;
+      }
+    }
+
+    &__recherche {
+      width: 730px;
+    }
+  }
+}
+
+// 6. Accueil
+.etapes ol {
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto;
+  padding-left: 1.25rem;
+
+  li {
+    margin-bottom: 0.75rem;
+  }
+}
+
+// 7. Carte d'un artisan
+.carte {
+  max-width: 400px;
+  height: 100%;
+  margin: 0 auto;
+  padding: 1rem;
+  border: 0;
+  text-align: center;
+  box-shadow: 0 2px 6px rgba($bleu-fonce, 0.15);
+
+  &__nom {
+    margin-bottom: 0.75rem;
+    font-size: 1.15rem;
+
+    a {
+      color: $bleu-fonce;
+      text-decoration: none;
+    }
+  }
+
+  p {
+    margin-bottom: 0.5rem;
+  }
+
+  // Au survol ou au clavier
+  &:has(a:hover),
+  &:has(a:focus-visible) {
+    box-shadow: 0 0 0 3px $bleu;
+  }
+}
+
+.liste {
+  max-width: 860px;
+  margin-inline: auto;
+}
+
+// 8. Fiche artisan
+.fiche {
+  max-width: 940px;
+  margin: 0 auto;
+
+  &__image {
+    width: 100%;
+    height: 300px;
+    border-radius: 8px;
+    object-fit: cover;
+  }
+}
+
+.formulaire {
+  .form-label {
+    margin-top: 0.75rem;
+  }
+
+  .btn {
+    display: block;
+    min-width: 136px;
+    margin: 1.25rem auto;
+    padding: 0.75rem 2rem;
+    font-weight: 600;
+  }
+
+  [role="status"] {
+    text-align: center;
+    font-weight: 600;
+  }
+}
+
+// 9. Page 404
+.erreur__image {
+  width: min(100%, 320px);
+  height: auto;
+  margin-bottom: 2rem;
+}
+
+// 10. Pied de page
+.pied {
+  padding: 2rem 0;
+  background: $bleu-fonce;
+  color: #fff;
+
+  a {
+    color: #fff;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+
+    &:focus-visible {
+      outline-color: #fff;
+    }
+  }
+
+  &__contenu {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  &__liens {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+      margin-bottom: 0.5rem;
+    }
+  }
+
+  address {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+  }
+
+  // Ordinateur : tout sur une ligne
+  @media (min-width: 1400px) {
+    font-size: 0.9375rem;
+    padding: 4rem 0;
+
+    &__contenu {
+      display: flex;
+      justify-content: space-between;
+    }
+
+    &__liens {
+      display: flex;
+      gap: 1rem;
+
+      li {
+        margin: 0;
+      }
+    }
+
+    address {
+      flex-direction: row;
+      gap: 0.5rem;
+    }
+  }
+}
