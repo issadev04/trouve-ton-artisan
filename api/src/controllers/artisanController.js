@@ -1,6 +1,7 @@
 // Fonctions qui lisent les données et les renvoient au site
 const { Op } = require('sequelize');
 const { Categorie, Specialite, Artisan } = require('../models');
+const { envoyerMessage } = require('../services/mail');
 
 // Champs affichés sur une carte d'artisan
 const CHAMPS_CARTE = ['id_artisan', 'nom_artisan', 'ville', 'note'];
@@ -58,4 +59,22 @@ async function afficherArtisan(req, res) {
   res.json(artisan);
 }
 
-module.exports = { listerCategories, listerArtisansDuMois, listerArtisans, afficherArtisan };
+// POST /api/artisans/:id/contact : envoie le message du visiteur à l'artisan
+async function contacterArtisan(req, res) {
+  const artisan = await Artisan.findByPk(req.params.id);
+
+  if (!artisan) {
+    return res.status(404).json({ message: 'Artisan introuvable.' });
+  }
+
+  await envoyerMessage(artisan, req.body);
+  res.status(201).json({ message: 'Votre message a bien été envoyé.' });
+}
+
+module.exports = {
+  listerCategories,
+  listerArtisansDuMois,
+  listerArtisans,
+  afficherArtisan,
+  contacterArtisan,
+};
