@@ -3,7 +3,7 @@
 Site pour les personnes qui recherchent un artisan en Auvergne-Rhône-Alpes.
 
 - Site en ligne : https://issadev04.alwaysdata.net
-- Maquettes Figma : [lien à ajouter]
+- Maquettes Figma : https://www.figma.com/design/OQgdzq2fQePHPM3ujYOt9w/Maquettes-%E2%80%93-Trouve-ton-artisan?node-id=0-1&t=QubgaN9zyOInJ6Cb-1
 
 ## Technologies
 
