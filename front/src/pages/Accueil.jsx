@@ -20,7 +20,7 @@ function Accueil() {
           <li>Choisir la catégorie d’artisanat dans le menu.</li>
           <li>Choisir un artisan.</li>
           <li>Le contacter via le formulaire de contact.</li>
-          <li>Une réponse sera apportée sous 48 h.</li>
+          <li>Une réponse sera apportée sous <time dateTime="PT48H">48 h</time>.</li>
         </ol>
       </section>
 
