@@ -1,3 +1,4 @@
+// Point d'entrée du site : affiche l'application React dans la page
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router-dom'
