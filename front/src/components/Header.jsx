@@ -24,7 +24,7 @@ function Header() {
         <Link to="/" onClick={() => setMenuOuvert(false)}>
           <img
             className="entete__logo"
-            src="/Logo.png"
+            src="/logo.png"
             alt="Trouve ton artisan, retour à l'accueil"
           />
         </Link>
