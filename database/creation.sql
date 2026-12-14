@@ -1,3 +1,6 @@
+-- Suppression de l'ancienne base, pour pouvoir relancer le script sans erreur
+DROP DATABASE IF EXISTS trouve_ton_artisan;
+
 -- Création de la base de données
 CREATE DATABASE IF NOT EXISTS trouve_ton_artisan
   CHARACTER SET utf8mb4
