@@ -1,0 +1,338 @@
+{
+  "info": {
+    "_postman_id": "e5456731-421f-494e-836d-90a4739c499e",
+    "name": "Trouve ton artisan - API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "58840799",
+    "_collection_link": "https://go.postman.co/collection/58840799-e5456731-421f-494e-836d-90a4739c499e?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Catégories",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Statut 200', () => pm.response.to.have.status(200))",
+              "pm.test('Les 4 catégories sont renvoyées', () => {",
+              "  pm.expect(pm.response.json()).to.have.lengthOf(4)",
+              "})"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/categories",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "categories"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Artisans du mois",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Statut 200', () => pm.response.to.have.status(200))",
+              "pm.test('Les 3 artisans du mois sont renvoyés', () => {",
+              "  pm.expect(pm.response.json()).to.have.lengthOf(3)",
+              "})"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/artisans/top",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "artisans",
+            "top"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Artisans du Bâtiment",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Statut 200', () => pm.response.to.have.status(200))",
+              "pm.test('Uniquement des artisans du Bâtiment', () => {",
+              "  pm.response.json().forEach((artisan) => {",
+              "    pm.expect(artisan.specialite.id_categorie).to.eql(1)",
+              "  })",
+              "})"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/artisans?categorie=1",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "artisans"
+          ],
+          "query": [
+            {
+              "key": "categorie",
+              "value": "1"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Recherche par nom",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Statut 200', () => pm.response.to.have.status(200))",
+              "pm.test('La Chocolaterie Labbé est trouvée', () => {",
+              "  const noms = pm.response.json().map((artisan) => artisan.nom_artisan)",
+              "  pm.expect(noms).to.include('Chocolaterie Labbé')",
+              "})"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/artisans?recherche=lab",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "artisans"
+          ],
+          "query": [
+            {
+              "key": "recherche",
+              "value": "lab"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Fiche artisan",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Statut 200', () => pm.response.to.have.status(200))",
+              "pm.test(\"L'e-mail de l'artisan reste privé\", () => {",
+              "  pm.expect(pm.response.json()).to.not.have.property('email')",
+              "})"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/artisans/3",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "artisans",
+            "3"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Formulaire de contact",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Statut 201', () => pm.response.to.have.status(201))",
+              "pm.test('Message de confirmation', () => {",
+              "  pm.expect(pm.response.json().message).to.eql('Votre message a bien été envoyé.')",
+              "})"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"nom\": \"Test Postman\",\r\n  \"email\": \"test@example.com\",\r\n  \"objet\": \"Test du formulaire\",\r\n  \"message\": \"Message de test envoyé avec Postman\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/artisans/3/contact",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "artisans",
+            "3",
+            "contact"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Erreur 404 - artisan inexistant",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Statut 404', () => pm.response.to.have.status(404))",
+              "pm.test(\"Message d'erreur\", () => {",
+              "  pm.expect(pm.response.json().message).to.eql('Artisan introuvable.')",
+              "})"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/artisans/999",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "artisans",
+            "999"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Erreur 400 - identifiant invalide",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Statut 400', () => pm.response.to.have.status(400))",
+              "pm.test(\"Message d'erreur\", () => {",
+              "  pm.expect(pm.response.json().message).to.eql('Données invalides.')",
+              "})"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/artisans/abc",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "artisans",
+            "abc"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Erreur 401 - sans clé API",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Statut 401', () => pm.response.to.have.status(401))",
+              "pm.test('Accès refusé', () => {",
+              "  pm.expect(pm.response.json().message).to.eql('Accès refusé.')",
+              "})"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/categories",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "categories"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "auth": {
+    "type": "apikey",
+    "apikey": [
+      {
+        "key": "key",
+        "value": "x-api-key",
+        "type": "string"
+      },
+      {
+        "key": "value",
+        "value": "{{api_key}}",
+        "type": "string"
+      }
+    ]
+  }
+}
