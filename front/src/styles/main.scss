@@ -6,7 +6,7 @@ $texte: #384050;
 $rouge: #cd2c2e;
 
 // 2. Bootstrap, adapté à la charte
-@use "bootstrap/scss/bootstrap" with (
+@use 'bootstrap/scss/bootstrap' with (
   $primary: $bleu,
   $danger: $rouge,
   $body-bg: $fond-clair,
@@ -14,7 +14,7 @@ $rouge: #cd2c2e;
   $headings-color: $bleu-fonce,
   $headings-font-weight: 600,
   $font-family-base: (
-    "Graphik",
+    'Graphik',
     Arial,
     sans-serif,
   ),
@@ -30,14 +30,14 @@ $rouge: #cd2c2e;
 
 // 3. Police de la région
 @font-face {
-  font-family: "Graphik";
-  src: url("/fonts/Graphik-Regular-Trial.otf");
+  font-family: 'Graphik';
+  src: url('/fonts/Graphik-Regular-Trial.otf');
   font-weight: 400;
   font-display: swap;
 }
 @font-face {
-  font-family: "Graphik";
-  src: url("/fonts/Graphik-Semibold-Trial.otf");
+  font-family: 'Graphik';
+  src: url('/fonts/Graphik-Semibold-Trial.otf');
   font-weight: 600 700;
   font-display: swap;
 }
@@ -102,7 +102,7 @@ textarea:focus-visible,
 // 5. En-tête (mobile d'abord)
 .entete {
   display: grid;
-  grid-template-areas: "barre" "menu" "recherche";
+  grid-template-areas: 'barre' 'menu' 'recherche';
 
   &__barre {
     grid-area: barre;
@@ -174,7 +174,7 @@ textarea:focus-visible,
 
   // Tablette
   @media (min-width: 768px) {
-    grid-template-areas: "barre" "recherche" "menu";
+    grid-template-areas: 'barre' 'recherche' 'menu';
 
     &__logo {
       width: 180px;
@@ -194,7 +194,7 @@ textarea:focus-visible,
   // Ordinateur
   @media (min-width: 992px) {
     grid-template-columns: auto 1fr;
-    grid-template-areas: "barre menu" "recherche recherche";
+    grid-template-areas: 'barre menu' 'recherche recherche';
 
     &__barre {
       padding: 3rem 5rem;
@@ -292,7 +292,7 @@ textarea:focus-visible,
     font-weight: 600;
   }
 
-  [role="status"] {
+  [role='status'] {
     text-align: center;
     font-weight: 600;
   }

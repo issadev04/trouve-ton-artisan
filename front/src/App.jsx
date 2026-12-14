@@ -18,7 +18,9 @@ function App() {
 
   return (
     <>
-      <a className="lien-evitement" href="#contenu">Aller au contenu</a>
+      <a className="lien-evitement" href="#contenu">
+        Aller au contenu
+      </a>
       <Header />
       <main id="contenu" className="container" tabIndex={-1}>
         <Routes>
@@ -26,9 +28,18 @@ function App() {
           <Route path="/categorie/:id" element={<ListeArtisans />} />
           <Route path="/recherche" element={<ListeArtisans />} />
           <Route path="/artisan/:id" element={<FicheArtisan />} />
-          <Route path="/mentions-legales" element={<PageLegale titre="Mentions légales" />} />
-          <Route path="/donnees-personnelles" element={<PageLegale titre="Données personnelles" />} />
-          <Route path="/accessibilite" element={<PageLegale titre="Accessibilité" />} />
+          <Route
+            path="/mentions-legales"
+            element={<PageLegale titre="Mentions légales" />}
+          />
+          <Route
+            path="/donnees-personnelles"
+            element={<PageLegale titre="Données personnelles" />}
+          />
+          <Route
+            path="/accessibilite"
+            element={<PageLegale titre="Accessibilité" />}
+          />
           <Route path="/cookies" element={<PageLegale titre="Cookies" />} />
           <Route path="*" element={<Erreur404 />} />
         </Routes>

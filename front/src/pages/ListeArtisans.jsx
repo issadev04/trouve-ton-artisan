@@ -11,25 +11,42 @@ function ListeArtisans() {
   const [parametres] = useSearchParams()
   const nom = parametres.get('nom') ?? ''
 
-  const filtre = id ? `categorie=${encodeURIComponent(id)}` : `recherche=${encodeURIComponent(nom)}`
-  const { donnees: artisans, chargement, erreur } = useDonnees(`/artisans?${filtre}`)
+  const filtre = id
+    ? `categorie=${encodeURIComponent(id)}`
+    : `recherche=${encodeURIComponent(nom)}`
+  const {
+    donnees: artisans,
+    chargement,
+    erreur,
+  } = useDonnees(`/artisans?${filtre}`)
   const { donnees: categories } = useDonnees('/categories')
 
-  const categorie = categories?.find((element) => String(element.id_categorie) === id)
+  const categorie = categories?.find(
+    (element) => String(element.id_categorie) === id,
+  )
 
   // Catégorie inexistante dans l'adresse
   if (id && categories && !categorie) return <Erreur404 />
 
-  const titre = id ? (categorie?.nom_categorie ?? 'Artisans') : `Recherche : ${nom}`
+  const titre = id
+    ? (categorie?.nom_categorie ?? 'Artisans')
+    : `Recherche : ${nom}`
 
   return (
     <>
-      <Seo titre={titre} description={`${titre} : la liste des artisans de la région Auvergne-Rhône-Alpes.`} />
+      <Seo
+        titre={titre}
+        description={`${titre} : la liste des artisans de la région Auvergne-Rhône-Alpes.`}
+      />
 
       <h1>{titre}</h1>
       <h2>Liste des artisans</h2>
       <Message chargement={chargement} erreur={erreur} />
-      {artisans?.length === 0 && <p className="text-center" role="status">Aucun artisan trouvé.</p>}
+      {artisans?.length === 0 && (
+        <p className="text-center" role="status">
+          Aucun artisan trouvé.
+        </p>
+      )}
       <div className="row g-4 justify-content-center liste">
         {artisans?.map((artisan) => (
           <div className="col-12 col-md-6" key={artisan.id_artisan}>

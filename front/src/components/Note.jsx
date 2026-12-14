@@ -5,7 +5,9 @@ function Note({ valeur }) {
   return (
     <p>
       Note : {valeur.toLocaleString('fr-FR')}/5{' '}
-      <span aria-hidden="true">{'★'.repeat(pleines) + '☆'.repeat(5 - pleines)}</span>
+      <span aria-hidden="true">
+        {'★'.repeat(pleines) + '☆'.repeat(5 - pleines)}
+      </span>
     </p>
   )
 }

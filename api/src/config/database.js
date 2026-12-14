@@ -1,12 +1,12 @@
 // Connexion à la base de données MySQL avec Sequelize
-require('dotenv').config({ quiet: true });
-const { Sequelize } = require('sequelize');
+require('dotenv').config({ quiet: true })
+const { Sequelize } = require('sequelize')
 
 // En ligne : connexion chiffrée (SSL). En local : pas de réseau, donc pas de risque.
 const dialectOptions =
   process.env.DB_SSL === 'true'
     ? { ssl: { rejectUnauthorized: true } }
-    : { allowPublicKeyRetrieval: true };
+    : { allowPublicKeyRetrieval: true }
 
 const sequelize = new Sequelize(
   process.env.DB_NAME,
@@ -20,7 +20,7 @@ const sequelize = new Sequelize(
     logging: false,
     // Nos tables n'ont pas de colonnes createdAt / updatedAt
     define: { timestamps: false, freezeTableName: true },
-  }
-);
+  },
+)
 
-module.exports = sequelize;
+module.exports = sequelize

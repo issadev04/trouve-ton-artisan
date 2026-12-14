@@ -1,20 +1,20 @@
 // En-tête présent sur toutes les pages : logo, menu et recherche
-import { useState } from "react";
-import { Link, NavLink, useNavigate } from "react-router-dom";
-import { useDonnees } from "../services/api.js";
+import { useState } from 'react'
+import { Link, NavLink, useNavigate } from 'react-router-dom'
+import { useDonnees } from '../services/api.js'
 
 function Header() {
-  const [menuOuvert, setMenuOuvert] = useState(false);
-  const [recherche, setRecherche] = useState("");
-  const { donnees: categories } = useDonnees("/categories");
-  const navigate = useNavigate();
+  const [menuOuvert, setMenuOuvert] = useState(false)
+  const [recherche, setRecherche] = useState('')
+  const { donnees: categories } = useDonnees('/categories')
+  const navigate = useNavigate()
 
   function rechercher(evenement) {
-    evenement.preventDefault();
-    const nom = recherche.trim();
+    evenement.preventDefault()
+    const nom = recherche.trim()
     if (nom) {
-      setMenuOuvert(false);
-      navigate(`/recherche?nom=${encodeURIComponent(nom)}`);
+      setMenuOuvert(false)
+      navigate(`/recherche?nom=${encodeURIComponent(nom)}`)
     }
   }
 
@@ -35,14 +35,14 @@ function Header() {
           aria-controls="menu"
           onClick={() => setMenuOuvert(!menuOuvert)}
         >
-          <span aria-hidden="true">{menuOuvert ? "✕" : "☰"}</span>{" "}
-          {menuOuvert ? "Fermer" : "Menu"}
+          <span aria-hidden="true">{menuOuvert ? '✕' : '☰'}</span>{' '}
+          {menuOuvert ? 'Fermer' : 'Menu'}
         </button>
       </div>
 
       <nav
         id="menu"
-        className={`entete__menu ${menuOuvert ? "entete__menu--ouvert" : ""}`}
+        className={`entete__menu ${menuOuvert ? 'entete__menu--ouvert' : ''}`}
         aria-label="Catégories"
       >
         <ul>
@@ -72,7 +72,7 @@ function Header() {
         />
       </form>
     </header>
-  );
+  )
 }
 
-export default Header;
+export default Header
