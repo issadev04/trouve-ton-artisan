@@ -1,26 +1,26 @@
 // Modèles Sequelize : une définition par table de la base de données
-const { DataTypes } = require("sequelize");
-const sequelize = require("../config/database");
+const { DataTypes } = require('sequelize')
+const sequelize = require('../config/database')
 
-const Categorie = sequelize.define("categorie", {
+const Categorie = sequelize.define('categorie', {
   id_categorie: {
     type: DataTypes.INTEGER,
     primaryKey: true,
     autoIncrement: true,
   },
   nom_categorie: { type: DataTypes.STRING(50), allowNull: false },
-});
+})
 
-const Specialite = sequelize.define("specialite", {
+const Specialite = sequelize.define('specialite', {
   id_specialite: {
     type: DataTypes.INTEGER,
     primaryKey: true,
     autoIncrement: true,
   },
   nom_specialite: { type: DataTypes.STRING(50), allowNull: false },
-});
+})
 
-const Artisan = sequelize.define("artisan", {
+const Artisan = sequelize.define('artisan', {
   id_artisan: {
     type: DataTypes.INTEGER,
     primaryKey: true,
@@ -38,26 +38,26 @@ const Artisan = sequelize.define("artisan", {
     allowNull: false,
     // MySQL renvoie la note sous forme de texte : on la convertit en nombre
     get() {
-      return Number(this.getDataValue("note"));
+      return Number(this.getDataValue('note'))
     },
   },
-});
+})
 
 // Une spécialité appartient à une seule catégorie
 Categorie.hasMany(Specialite, {
-  foreignKey: "id_categorie",
-  as: "specialites",
-});
+  foreignKey: 'id_categorie',
+  as: 'specialites',
+})
 Specialite.belongsTo(Categorie, {
-  foreignKey: "id_categorie",
-  as: "categorie",
-});
+  foreignKey: 'id_categorie',
+  as: 'categorie',
+})
 
 // Un artisan a une seule spécialité
-Specialite.hasMany(Artisan, { foreignKey: "id_specialite", as: "artisans" });
+Specialite.hasMany(Artisan, { foreignKey: 'id_specialite', as: 'artisans' })
 Artisan.belongsTo(Specialite, {
-  foreignKey: "id_specialite",
-  as: "specialite",
-});
+  foreignKey: 'id_specialite',
+  as: 'specialite',
+})
 
-module.exports = { sequelize, Categorie, Specialite, Artisan };
+module.exports = { sequelize, Categorie, Specialite, Artisan }

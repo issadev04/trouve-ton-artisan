@@ -9,7 +9,11 @@ import { useDonnees } from '../services/api.js'
 
 function FicheArtisan() {
   const { id } = useParams()
-  const { donnees: artisan, chargement, erreur } = useDonnees(`/artisans/${encodeURIComponent(id)}`)
+  const {
+    donnees: artisan,
+    chargement,
+    erreur,
+  } = useDonnees(`/artisans/${encodeURIComponent(id)}`)
 
   // Artisan inexistant (404) ou adresse incorrecte (400)
   if (erreur?.statut === 404 || erreur?.statut === 400) return <Erreur404 />
@@ -24,7 +28,11 @@ function FicheArtisan() {
 
       <div className="row g-4 align-items-start justify-content-between">
         <div className="col-12 col-lg-6">
-          <img className="fiche__image" src={`/images/${artisan.image ?? 'artisan.svg'}`} alt="" />
+          <img
+            className="fiche__image"
+            src={`/images/${artisan.image ?? 'artisan.svg'}`}
+            alt=""
+          />
         </div>
         <div className="col-12 col-lg-5">
           <div className="card carte">
@@ -41,7 +49,11 @@ function FicheArtisan() {
         <p>{artisan.a_propos}</p>
         {artisan.site_web && (
           <p>
-            <a href={artisan.site_web} target="_blank" rel="noopener noreferrer">
+            <a
+              href={artisan.site_web}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               {artisan.site_web.replace('https://', '')}
               <span className="visually-hidden"> (nouvelle fenêtre)</span>
             </a>

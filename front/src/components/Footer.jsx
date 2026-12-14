@@ -7,10 +7,18 @@ function Footer() {
       <div className="container pied__contenu">
         <nav aria-label="Pages légales">
           <ul className="pied__liens">
-            <li><Link to="/mentions-legales">Mentions légales</Link></li>
-            <li><Link to="/donnees-personnelles">Données personnelles</Link></li>
-            <li><Link to="/accessibilite">Accessibilité</Link></li>
-            <li><Link to="/cookies">Cookies</Link></li>
+            <li>
+              <Link to="/mentions-legales">Mentions légales</Link>
+            </li>
+            <li>
+              <Link to="/donnees-personnelles">Données personnelles</Link>
+            </li>
+            <li>
+              <Link to="/accessibilite">Accessibilité</Link>
+            </li>
+            <li>
+              <Link to="/cookies">Cookies</Link>
+            </li>
           </ul>
         </nav>
         <address>
